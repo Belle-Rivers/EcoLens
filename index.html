@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoLens | AI Carbon Footprint Analyzer</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script type="module" crossorigin src="/assets/index-DmCP70wZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DN8ac-_W.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>🌿 EcoLens</h1>
+            <div class="header-actions">
+                <button id="history-btn" title="View History">📖</button>
+                <div id="streak-badge" class="hidden">🔥 <span id="streak-count">0</span> Day Streak</div>
+                <button id="settings-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- API Key Modal -->
+            <div id="api-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Welcome to EcoLens 🌿</h2>
+                    <p>EcoLens uses <strong>Groq API</strong> (blazing fast, completely free — no credit card needed).
+                    </p>
+                    <ol>
+                        <li>Go to <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></li>
+                        <li>Sign in with your email or Google account</li>
+                        <li>Click <strong>Create API Key</strong> and copy it</li>
+                        <li>Paste it below — it stays only in your browser</li>
+                    </ol>
+                    <input type="password" id="api-key-input" placeholder="gsk_...">
+                    <button id="save-key-btn">Save Key &amp; Start</button>
+                    <button id="close-modal-btn" class="hidden">Cancel</button>
+                </div>
+            </div>
+
+            <!-- History Modal -->
+            <div id="history-modal" class="modal hidden">
+                <div class="modal-content history-content">
+                    <div class="modal-header">
+                        <h2>Your History 📖</h2>
+                        <button id="close-history-btn" class="icon-btn">❌</button>
+                    </div>
+                    <ul id="history-modal-list" class="history-modal-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+            <!-- Input Section -->
+            <section id="input-section">
+                <label for="day-input" class="visually-hidden">Describe your day...</label>
+                <textarea id="day-input" rows="5"
+                    placeholder="I drove 15km, had a chicken sandwich for lunch, left the AC on, ordered a new book online..."></textarea>
+                <div class="input-footer">
+                    <span id="char-count">0/500 chars</span>
+                    <button id="analyze-btn" disabled>Analyze My Day →</button>
+                </div>
+                <p id="error-message" class="error-text hidden"></p>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="hidden">
+                <div id="loading" class="hidden">
+                    <p>Analyzing your footprint...</p>
+                    <div class="spinner"></div>
+                </div>
+
+                <div id="result-content" class="hidden">
+                    <div class="day-card">
+                        <div class="day-header">
+                            <div>
+                                <h3>Today</h3>
+                                <p id="total-co2">0.0 kg CO₂e</p>
+                                <p id="avg-comparison" class="comparison"></p>
+                            </div>
+                            <div id="grade-badge" class="grade">A</div>
+                        </div>
+
+                        <ul id="activity-list" class="activity-list"></ul>
+
+                        <div class="swap-tip">
+                            <h4>💡 ONE SWAP TOMORROW</h4>
+                            <p id="swap-action"></p>
+                            <p id="swap-why" class="why-text"></p>
+                        </div>
+
+                        <div id="fun-fact-container" class="fun-fact">
+                            <p id="fun-fact-text"></p>
+                        </div>
+                    </div>
+
+                    <div class="week-view">
+                        <h3>Your History</h3>
+                        <canvas id="week-chart"></canvas>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="share-btn">Share Card</button>
+                        <button id="new-entry-btn">New Entry</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
